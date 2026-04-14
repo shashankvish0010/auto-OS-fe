@@ -14,10 +14,21 @@ import {
 
 /**
  * Hook for translating a plain-English objective into a draft graph.
+ * This initiates the process and returns a draftId.
  */
 export const useDraftWorkflow = () => {
   return useMutation({
     mutationFn: (payload: DraftWorkflowRequest) => workflowCalls.draft(payload),
+  });
+};
+
+/**
+ * Hook for polling the status of a draft process.
+ */
+export const useDraftStatus = (id: string | null, enabled: boolean = false) => {
+  return useMutation({
+    mutationKey: ["draftStatus", id],
+    mutationFn: () => workflowCalls.getDraftStatus(id!),
   });
 };
 

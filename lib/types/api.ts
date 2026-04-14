@@ -19,6 +19,15 @@ export interface DraftWorkflowRequest {
   prompt: string;
 }
 
+export type DraftStatus = "PENDING" | "COMPLETED" | "FAILED" | "DRAFTED";
+
+export interface InitiateDraftResponse {
+  success: boolean;
+  message: string;
+  draftId: string;
+  status: DraftStatus;
+}
+
 export interface DraftWorkflowResponse {
   status: "DRAFTED" | "REJECTED_OS_LIMITS";
   nodes: any[]; // ReactFlow nodes (with data: { name, role, instructions, tools })
@@ -28,6 +37,13 @@ export interface DraftWorkflowResponse {
     warnings: string[];
     requiredInputs: RequiredInput[];
   };
+}
+
+export interface DraftStatusResponse {
+  success: boolean;
+  status: DraftStatus;
+  draft: DraftWorkflowResponse | null;
+  error: string | null;
 }
 
 export interface RequiredInput {

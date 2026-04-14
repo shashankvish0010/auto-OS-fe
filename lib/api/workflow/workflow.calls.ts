@@ -2,6 +2,8 @@ import { apiClient } from "../client";
 import {
   DraftWorkflowRequest,
   DraftWorkflowResponse,
+  InitiateDraftResponse,
+  DraftStatusResponse,
   CommitWorkflowRequest,
   CommitWorkflowResponse,
   VerifyWorkflowRequest,
@@ -20,9 +22,17 @@ import {
 export const workflowCalls = {
   /**
    * Translates a plain-English objective into a structural ReactFlow-compatible graph.
+   * Returns a draftId for polling.
    */
-  draft: async (payload: DraftWorkflowRequest): Promise<ApiResponse<DraftWorkflowResponse>> => {
+  draft: async (payload: DraftWorkflowRequest): Promise<InitiateDraftResponse> => {
     return apiClient.post("/workflows/draft", { ...payload, tenantId: "e29b41d4-a716-4466-5544-000000000001" });
+  },
+
+  /**
+   * Polls the status of a background drafting process.
+   */
+  getDraftStatus: async (id: string): Promise<DraftStatusResponse> => {
+    return apiClient.get(`/workflows/draft/${id}`);
   },
 
   /**
